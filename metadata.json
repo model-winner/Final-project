@@ -1,0 +1,6 @@
+{
+  "name": "Bēku — Café, Bakery & Bookstore",
+  "description": "An editorial website for Bēku Café, Bakery, Bookstore and Community Space in JP Nagar, Bengaluru.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

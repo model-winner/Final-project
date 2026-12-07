@@ -1,17 +1,25 @@
-import heroCourtyardImg from '../assets/images/beku_hero_courtyard_1796625664701.jpg';
+import heroBungalowImg from '../assets/images/beku_bengaluru_bungalow_hero_1796629400142.jpg';
+import courtyardMorningImg from '../assets/images/beku_courtyard_morning_1796629402215.jpg';
 import cafeVerandaImg from '../assets/images/beku_cafe_veranda_1796625664730.jpg';
+import pouroverBarImg from '../assets/images/beku_pourover_bar_1796629400675.jpg';
 import bakeryTableImg from '../assets/images/beku_bakery_table_1796625665179.jpg';
 import bookstoreCornerImg from '../assets/images/beku_bookstore_corner_1796625665461.jpg';
-import gardenSeatingImg from '../assets/images/beku_garden_seating_1796625665433.jpg';
 import communityEveningImg from '../assets/images/beku_community_evening_1796625665735.jpg';
+import rainyWindowTeaImg from '../assets/images/beku_rainy_window_tea_1796629403234.jpg';
+import postcardsBooksImg from '../assets/images/beku_postcards_books_1796629402456.jpg';
+import savorySpreadImg from '../assets/images/beku_savory_spread_1796629401975.jpg';
 
 export const IMAGES = {
-  heroCourtyard: heroCourtyardImg,
+  heroBungalow: heroBungalowImg,
+  courtyardMorning: courtyardMorningImg,
   cafeVeranda: cafeVerandaImg,
+  pouroverBar: pouroverBarImg,
   bakeryTable: bakeryTableImg,
   bookstoreCorner: bookstoreCornerImg,
-  gardenSeating: gardenSeatingImg,
   communityEvening: communityEveningImg,
+  rainyWindowTea: rainyWindowTeaImg,
+  postcardsBooks: postcardsBooksImg,
+  savorySpread: savorySpreadImg,
 } as const;
 
 export const BUSINESS_INFO = {
@@ -143,6 +151,60 @@ export const MENU_ITEMS: MenuItem[] = [
   },
 ];
 
+export interface AfternoonMood {
+  id: string;
+  label: string;
+  tagline: string;
+  cup: string;
+  bite: string;
+  seat: string;
+  shelf: string;
+  note: string;
+}
+
+export const AFTERNOON_MOODS: AfternoonMood[] = [
+  {
+    id: 'slow-morning',
+    label: 'Slow Morning',
+    tagline: 'Easy sunlight, crisp pastry, and an unhurried first cup.',
+    cup: 'Single-Origin Pour-Over',
+    bite: 'Eggless Classic Butter Croissant',
+    seat: 'Shaded teak table under the frangipani trees',
+    shelf: 'Essays & Morning Poetry',
+    note: 'Best enjoyed between 11:00 AM and 1:00 PM as the courtyard warms up.',
+  },
+  {
+    id: 'quiet-reading',
+    label: 'Quiet Reading',
+    tagline: 'Settle in solo for two chapters with gentle greenery outside.',
+    cup: 'Iced Ceremonial Matcha Latte',
+    bite: 'Toasted Almond & Frangipane Pastry',
+    seat: 'The arched window armchair beside the bookshelves',
+    shelf: 'Contemporary Indian Fiction & Translations',
+    note: 'Keep a pressed botanical postcard from the stationery table as your bookmark.',
+  },
+  {
+    id: 'sweet-craving',
+    label: 'Sweet Afternoon',
+    tagline: 'Karnataka nostalgia folded into warm laminated layers.',
+    cup: 'White Chocolate & Rose Latte',
+    bite: 'Mysore Pak Croissant',
+    seat: 'Breeze-cooled veranda cane chair',
+    shelf: 'Art, Culinary Histories & Zines',
+    note: 'Our signature pairing—rich roasted besan warmth meets floral espresso.',
+  },
+  {
+    id: 'dusk-conversation',
+    label: 'Dusk & Company',
+    tagline: 'Share plates and linger past sunset beneath brass lamps.',
+    cup: 'Hazelnut Cold Coffee',
+    bite: 'Pickled Pineapple Pizza & Grilled Sandwiches',
+    seat: 'Long indoor reading table under amber pendants',
+    shelf: 'Queer & Independent Literature',
+    note: 'Arrive in the early evening and stay through open readings or quiet talks.',
+  },
+];
+
 export interface BookstoreShelf {
   id: string;
   title: string;
@@ -202,6 +264,44 @@ export const BOOKSTORE_SHELVES: BookstoreShelf[] = [
   },
 ];
 
+export interface ReadingNote {
+  id: string;
+  excerpt: string;
+  context: string;
+  prompt: string;
+}
+
+export const READING_NOTES: ReadingNote[] = [
+  {
+    id: 'note-rain-trees',
+    excerpt:
+      '“There are afternoons in Bengaluru when the rain trees hold the light like green glass, and an unfinished chapter is reason enough to order a second cup.”',
+    context: 'Found tucked inside a poetry paperback by the window',
+    prompt: 'What book are you carrying with you this week?',
+  },
+  {
+    id: 'note-slowness',
+    excerpt:
+      '“To slow down is not to lose time—it is to finally inhabit the hour you are already sitting inside.”',
+    context: 'Handwritten on a pressed-fern bookmark at Table 4',
+    prompt: 'Leave your phone face-down for thirty minutes and read two essays.',
+  },
+  {
+    id: 'note-kannda',
+    excerpt:
+      '“Bēku—a small word holding appetite, tenderness, and permission to ask for a softer pace.”',
+    context: 'Notes from the founding shelf',
+    prompt: 'Browse the Kannada-to-English translations on the middle shelf.',
+  },
+  {
+    id: 'note-dusk',
+    excerpt:
+      '“Every good neighborhood bookstore remembers the voices that gathered around its lamps long after the chairs are stacked.”',
+    context: 'Written after an evening poetry reading',
+    prompt: 'Check @beku.blr for this weekend’s community circle.',
+  },
+];
+
 export interface CommunityFormat {
   number: string;
   title: string;
@@ -235,74 +335,39 @@ export const COMMUNITY_FORMATS: CommunityFormat[] = [
 
 export interface GalleryFrame {
   id: string;
-  figure: string;
   title: string;
   caption: string;
   src: string;
   alt: string;
   orientation: 'landscape' | 'portrait';
-  objectPosition?: string;
 }
 
 export const GALLERY_FRAMES: GalleryFrame[] = [
   {
-    id: 'veranda-light',
-    figure: 'Fig. 01',
-    title: 'Morning Veranda',
-    caption: 'Stone pillars, woven cane chairs, and dappled JP Nagar tree shade.',
-    src: IMAGES.heroCourtyard,
-    alt: 'Bēku heritage bungalow veranda surrounded by tropical foliage and terracotta pots in morning light',
+    id: 'rainy-window-tea',
+    title: 'Dusk in the Reading Room',
+    caption:
+      'Warm brass table lamps, ceramic teacups, and monsoon palms framed by deep forest green shutters.',
+    src: IMAGES.rainyWindowTea,
+    alt: 'Two readers seated by brass lamps and open wooden shutters looking out onto lush evening foliage',
     orientation: 'landscape',
-    objectPosition: 'object-[50%_78%]',
   },
   {
-    id: 'bookstore-nook',
-    figure: 'Fig. 02',
-    title: 'The Reading Arch',
-    caption: 'Floor-to-ceiling teak bookshelves beside the sunlit garden window.',
-    src: IMAGES.bookstoreCorner,
-    alt: 'Teak bookshelves and wooden reading armchair with handloom throw by an arched window',
+    id: 'postcards-books',
+    title: 'Paperbacks & Pressed Ferns',
+    caption:
+      'Small-press editions, botanical postcards, and quiet black coffee along the sunlit window sill.',
+    src: IMAGES.postcardsBooks,
+    alt: 'Stack of vintage literary paperbacks with pressed fern bookmark, illustrated postcards, and ceramic coffee mug',
     orientation: 'portrait',
-    objectPosition: 'object-center',
   },
   {
-    id: 'bakery-afternoon',
-    figure: 'Fig. 03',
-    title: 'From the Pastry Counter',
-    caption: 'Warm laminated croissants paired with iced matcha and rose lattes.',
-    src: IMAGES.bakeryTable,
-    alt: 'Flaky golden croissants on stoneware plates with iced matcha latte and rose latte on a wooden table',
+    id: 'savory-spread',
+    title: 'From the Savory Kitchen',
+    caption:
+      'Blistered sourdough flatbreads, toasted sandwiches, and dappled afternoon shadows on weathered teak.',
+    src: IMAGES.savorySpread,
+    alt: 'Artisanal sourdough flatbread pizza, toasted sandwich, and olives on stoneware plates in afternoon light',
     orientation: 'landscape',
-    objectPosition: 'object-center',
-  },
-  {
-    id: 'courtyard-reader',
-    figure: 'Fig. 04',
-    title: 'Garden Sanctuary',
-    caption: 'A quiet table beneath frangipani blossoms for unhurried reading.',
-    src: IMAGES.gardenSeating,
-    alt: 'Guest reading a book with iced coffee at a wooden table in a lush Bengaluru courtyard garden',
-    orientation: 'portrait',
-    objectPosition: 'object-[50%_82%]',
-  },
-  {
-    id: 'window-latte',
-    figure: 'Fig. 05',
-    title: 'Louvred Shadows',
-    caption: 'Handwritten notes and ceramic stoneware along the sunlit veranda.',
-    src: IMAGES.cafeVeranda,
-    alt: 'Ceramic latte cup and open notebook on a dark teak table beside wooden louvred windows',
-    orientation: 'landscape',
-    objectPosition: 'object-center',
-  },
-  {
-    id: 'evening-reading',
-    figure: 'Fig. 06',
-    title: 'After Dusk at Bēku',
-    caption: 'Neighborhood book readings and shared warmth beneath amber lamps.',
-    src: IMAGES.communityEvening,
-    alt: 'Intimate evening book reading inside Bēku surrounded by bookshelves and warm lighting',
-    orientation: 'landscape',
-    objectPosition: 'object-center',
   },
 ];

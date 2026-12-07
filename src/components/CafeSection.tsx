@@ -39,16 +39,15 @@ export function CafeSection() {
         </Reveal>
 
         <div className="mt-10 sm:mt-14 md:mt-20 grid grid-cols-1 lg:grid-cols-12 gap-10 sm:gap-12 lg:gap-16 items-center">
-          {/* Large Parallax Veranda Photograph */}
+          {/* Unique Pour-Over Bar Photograph */}
           <div className="lg:col-span-7 order-2 lg:order-1">
             <Reveal>
               <EditorialImage
-                src={IMAGES.cafeVeranda}
-                alt="Specialty coffee and open journal on a teak table overlooking lush greenery at Bēku"
+                src={IMAGES.pouroverBar}
+                alt="Barista pouring hot water from a gooseneck kettle into a glass coffee dripper at Bēku espresso bar"
                 frameClassName="bg-[#182A21]"
                 imgClassName="aspect-[4/3]"
-                figureLabel="Fig. 03"
-                caption="Filtered daylight, wooden shutters, and unhurried company."
+                caption="Slow-poured single-origin roasts, stoneware cups, and morning light along the espresso counter."
                 parallax
                 darkCaption
               />

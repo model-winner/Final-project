@@ -13,7 +13,6 @@ interface EditorialImageProps {
   className?: string;
   imgClassName?: string;
   objectPosition?: string;
-  figureLabel?: string;
   caption?: string;
   priority?: boolean;
   frameClassName?: string;
@@ -27,7 +26,6 @@ export function EditorialImage({
   className = '',
   imgClassName = '',
   objectPosition = 'object-center',
-  figureLabel,
   caption,
   priority = false,
   frameClassName = '',
@@ -84,24 +82,15 @@ export function EditorialImage({
         )}
       </div>
 
-      {(figureLabel || caption) && (
+      {caption && (
         <figcaption
-          className={`mt-3 flex items-baseline justify-between gap-4 border-t pt-2.5 text-xs tracking-wide ${
+          className={`mt-3 border-t pt-2.5 text-xs tracking-wide leading-relaxed ${
             darkCaption
               ? 'border-[#F4F0E7]/20 text-[#D9CBB7]/85'
               : 'border-[#D9CBB7]/75 text-[#795B43]'
           }`}
         >
-          <span className="leading-relaxed">{caption}</span>
-          {figureLabel && (
-            <span
-              className={`font-serif italic text-sm shrink-0 ${
-                darkCaption ? 'text-[#F4F0E7]' : 'text-[#25251F]/80'
-              }`}
-            >
-              {figureLabel}
-            </span>
-          )}
+          {caption}
         </figcaption>
       )}
     </figure>

@@ -29,7 +29,6 @@ export function CommunitySection() {
                 src={IMAGES.communityEvening}
                 alt="Intimate evening book reading inside Bēku under warm pendant lamps and forest green bookshelves"
                 imgClassName="aspect-[16/10]"
-                figureLabel="Fig. 06"
                 caption="Warm pendant light over evening book readings and neighborhood conversations."
                 parallax
               />

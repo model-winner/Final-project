@@ -65,7 +65,6 @@ export function MenuSection() {
                 src={IMAGES.bakeryTable}
                 alt="Golden butter croissants, iced ceremonial matcha latte, and rose latte on a wooden table at Bēku"
                 imgClassName="aspect-[16/10] sm:aspect-[4/3]"
-                figureLabel="Fig. 04"
                 caption="Laminated eggless croissants paired with iced matcha and our White Chocolate & Rose Latte."
                 parallax
               />
@@ -170,7 +169,7 @@ export function MenuSection() {
               </motion.ul>
             </AnimatePresence>
 
-            {/* Mobile Counter Note placed naturally below menu rows */}
+            {/* Mobile Counter Note */}
             <div className="mt-8 p-6 bg-[#EAE3D5]/75 border border-[#D9CBB7] lg:hidden">
               <p className="text-[11px] tracking-[0.2em] uppercase text-[#78836A] mb-1.5">
                 Counter Note

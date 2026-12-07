@@ -63,7 +63,7 @@ export function GallerySection() {
           <div className="flex items-center justify-between gap-4 pb-4 sm:pb-5 border-b border-[#D9CBB7] text-[10px] sm:text-[11px] md:text-xs tracking-[0.22em] uppercase text-[#78836A]">
             <span>Chapter VI · Visual Journal</span>
             <span className="hidden sm:inline text-[#795B43]">
-              Select any plate to inspect
+              Select any photograph to inspect
             </span>
           </div>
         </Reveal>
@@ -77,48 +77,21 @@ export function GallerySection() {
           </h2>
           <Reveal delay={0.1}>
             <p className="text-sm text-[#795B43] max-w-xs leading-relaxed">
-              Six frames across the veranda, pastry counter, courtyard, and
-              evening reading room.
+              Unseen corners across the evening reading room, stationery table,
+              and afternoon kitchen.
             </p>
           </Reveal>
         </div>
 
-        {/* Staggered Exhibition Wall (clean 2-col tablet/desktop rhythm, balanced mobile pacing) */}
+        {/* Unrepeated 3-Frame Editorial Triptych */}
         <div className="mt-10 sm:mt-14 md:mt-20 grid grid-cols-1 md:grid-cols-12 gap-9 sm:gap-10 lg:gap-12 items-start">
-          {/* Left Column */}
-          <div className="md:col-span-6 space-y-9 sm:space-y-12 lg:space-y-16">
+          {/* Left Column: Dusk Reading Room + Kitchen Spread */}
+          <div className="md:col-span-7 space-y-9 sm:space-y-12 lg:space-y-14">
             <Reveal>
               <GalleryCard
                 frame={GALLERY_FRAMES[0]}
                 aspectClass="aspect-[16/10]"
                 onOpen={() => setActiveIndex(0)}
-              />
-            </Reveal>
-
-            <Reveal delay={0.06}>
-              <GalleryCard
-                frame={GALLERY_FRAMES[3]}
-                aspectClass="aspect-[4/5] sm:aspect-[3/4]"
-                onOpen={() => setActiveIndex(3)}
-              />
-            </Reveal>
-
-            <Reveal delay={0.08}>
-              <GalleryCard
-                frame={GALLERY_FRAMES[4]}
-                aspectClass="aspect-[4/3]"
-                onOpen={() => setActiveIndex(4)}
-              />
-            </Reveal>
-          </div>
-
-          {/* Right Column staggered neatly on tablet/desktop */}
-          <div className="md:col-span-6 md:pt-16 space-y-9 sm:space-y-12 lg:space-y-16">
-            <Reveal delay={0.05}>
-              <GalleryCard
-                frame={GALLERY_FRAMES[1]}
-                aspectClass="aspect-[4/5] sm:aspect-[3/4]"
-                onOpen={() => setActiveIndex(1)}
               />
             </Reveal>
 
@@ -129,12 +102,15 @@ export function GallerySection() {
                 onOpen={() => setActiveIndex(2)}
               />
             </Reveal>
+          </div>
 
-            <Reveal delay={0.1}>
+          {/* Right Column: Vertical Paperbacks & Postcards Still Life */}
+          <div className="md:col-span-5 md:pt-14">
+            <Reveal delay={0.06}>
               <GalleryCard
-                frame={GALLERY_FRAMES[5]}
-                aspectClass="aspect-[16/10]"
-                onOpen={() => setActiveIndex(5)}
+                frame={GALLERY_FRAMES[1]}
+                aspectClass="aspect-[4/5] sm:aspect-[3/4]"
+                onOpen={() => setActiveIndex(1)}
               />
             </Reveal>
           </div>
@@ -165,7 +141,7 @@ export function GallerySection() {
             >
               <div className="flex items-center justify-between gap-3 pb-3 sm:pb-4 border-b border-[#D9CBB7]">
                 <p className="text-[10px] sm:text-xs tracking-[0.18em] uppercase text-[#78836A] truncate">
-                  {activeFrame.figure} · {activeFrame.title}
+                  {activeFrame.title}
                 </p>
 
                 <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
@@ -201,9 +177,7 @@ export function GallerySection() {
                   src={activeFrame.src}
                   alt={activeFrame.alt}
                   referrerPolicy="no-referrer"
-                  className={`max-h-[62vh] sm:max-h-[68vh] w-full object-contain ${
-                    activeFrame.objectPosition ?? 'object-center'
-                  }`}
+                  className="max-h-[62vh] sm:max-h-[68vh] w-full object-contain object-center"
                 />
               </div>
 
@@ -242,9 +216,7 @@ function GalleryCard({ frame, aspectClass, onOpen }: GalleryCardProps) {
           alt={frame.alt}
           loading="lazy"
           referrerPolicy="no-referrer"
-          className={`w-full h-full object-cover ${
-            frame.objectPosition ?? 'object-center'
-          } transition-transform duration-1000 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.04]`}
+          className="w-full h-full object-cover object-center transition-transform duration-1000 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.04]"
         />
         <span
           aria-hidden="true"
@@ -253,13 +225,10 @@ function GalleryCard({ frame, aspectClass, onOpen }: GalleryCardProps) {
           <Expand className="w-4 h-4" strokeWidth={1.5} />
         </span>
       </div>
-      <div className="mt-3 pt-2.5 border-t border-[#D9CBB7] flex items-baseline justify-between gap-4">
+      <div className="mt-3 pt-2.5 border-t border-[#D9CBB7]">
         <p className="font-serif text-xl sm:text-2xl text-[#25251F] group-hover:text-[#233C30] transition-colors">
           {frame.title}
         </p>
-        <span className="font-serif italic text-sm text-[#78836A] shrink-0">
-          {frame.figure}
-        </span>
       </div>
       <p className="mt-1 text-xs leading-relaxed text-[#795B43]">
         {frame.caption}

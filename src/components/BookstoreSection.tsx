@@ -1,7 +1,11 @@
 import { useState } from 'react';
 import { motion, AnimatePresence, useReducedMotion } from 'motion/react';
-import { ArrowRight } from 'lucide-react';
-import { BOOKSTORE_SHELVES, IMAGES } from '../data/bekuData';
+import { ArrowRight, Bookmark, RotateCw } from 'lucide-react';
+import {
+  BOOKSTORE_SHELVES,
+  IMAGES,
+  READING_NOTES,
+} from '../data/bekuData';
 import { EditorialImage } from './EditorialImage';
 import { LineMask, Reveal } from './Reveal';
 
@@ -9,11 +13,28 @@ export function BookstoreSection() {
   const [selectedShelfId, setSelectedShelfId] = useState(
     BOOKSTORE_SHELVES[0].id
   );
+  const [noteIndex, setNoteIndex] = useState(0);
+  const [savedIds, setSavedIds] = useState<string[]>([]);
   const shouldReduceMotion = useReducedMotion();
 
   const activeShelf =
     BOOKSTORE_SHELVES.find((shelf) => shelf.id === selectedShelfId) ??
     BOOKSTORE_SHELVES[0];
+
+  const activeNote = READING_NOTES[noteIndex];
+  const isSaved = savedIds.includes(activeNote.id);
+
+  const handleTurnNote = () => {
+    setNoteIndex((prev) => (prev + 1) % READING_NOTES.length);
+  };
+
+  const handleToggleSave = () => {
+    setSavedIds((prev) =>
+      prev.includes(activeNote.id)
+        ? prev.filter((id) => id !== activeNote.id)
+        : [...prev, activeNote.id]
+    );
+  };
 
   return (
     <section
@@ -139,17 +160,81 @@ export function BookstoreSection() {
             </Reveal>
           </div>
 
-          {/* Right Vertical Arched-Window Portrait */}
-          <div className="lg:col-span-6 lg:pl-8">
+          {/* Right Column: Arched-Window Portrait + Interactive Reading Table Note */}
+          <div className="lg:col-span-6 lg:pl-8 space-y-8">
             <Reveal delay={0.1}>
               <EditorialImage
                 src={IMAGES.bookstoreCorner}
                 alt="Tall wooden bookshelves, literary paperbacks, and a sunlit reading chair beside an arched window"
                 imgClassName="aspect-[4/5] sm:aspect-[3/4]"
-                figureLabel="Fig. 05"
                 caption="The arched window reading corner—browse for an hour or carry a paperback home."
                 parallax
               />
+            </Reveal>
+
+            {/* Interactive Reading Table Quote Flipper */}
+            <Reveal delay={0.14}>
+              <div className="bg-[#F4F0E7] border border-[#D9CBB7] p-6 sm:p-8">
+                <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-[#D9CBB7]">
+                  <p className="text-[11px] tracking-[0.2em] uppercase text-[#78836A]">
+                    From the Reading Table · {noteIndex + 1} /{' '}
+                    {READING_NOTES.length}
+                  </p>
+
+                  <div className="flex items-center gap-2">
+                    <button
+                      type="button"
+                      onClick={handleToggleSave}
+                      aria-pressed={isSaved}
+                      className={`inline-flex items-center gap-1.5 px-3 py-1.5 border text-[11px] tracking-[0.12em] uppercase transition-colors min-h-[36px] ${
+                        isSaved
+                          ? 'bg-[#233C30] border-[#233C30] text-[#F4F0E7]'
+                          : 'border-[#D9CBB7] text-[#795B43] hover:border-[#233C30] hover:text-[#233C30]'
+                      }`}
+                    >
+                      <Bookmark
+                        className="w-3.5 h-3.5"
+                        strokeWidth={1.5}
+                        fill={isSaved ? 'currentColor' : 'none'}
+                      />
+                      <span>
+                        {isSaved ? 'Bookmarked' : 'Bookmark'}
+                        {savedIds.length > 0 ? ` (${savedIds.length})` : ''}
+                      </span>
+                    </button>
+
+                    <button
+                      type="button"
+                      onClick={handleTurnNote}
+                      className="inline-flex items-center gap-1.5 px-3.5 py-1.5 border border-[#D9CBB7] text-[11px] tracking-[0.12em] uppercase text-[#25251F] hover:border-[#233C30] hover:text-[#233C30] transition-colors min-h-[36px]"
+                    >
+                      <RotateCw className="w-3.5 h-3.5" strokeWidth={1.5} />
+                      <span>Turn Page</span>
+                    </button>
+                  </div>
+                </div>
+
+                <AnimatePresence mode="wait">
+                  <motion.div
+                    key={activeNote.id}
+                    initial={shouldReduceMotion ? false : { opacity: 0, y: 6 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={shouldReduceMotion ? undefined : { opacity: 0, y: -4 }}
+                    transition={{ duration: 0.24, ease: [0.16, 1, 0.3, 1] }}
+                    className="pt-5 space-y-3"
+                  >
+                    <p className="font-serif italic text-xl sm:text-2xl leading-relaxed text-[#233C30]">
+                      {activeNote.excerpt}
+                    </p>
+                    <p className="text-xs text-[#795B43]">
+                      {activeNote.context}
+                    </p>
+                    <p className="pt-2 text-xs text-[#78836A]">
+                      {activeNote.prompt}
+                    </p>
+                  </motion.div>
+                </AnimatePresence>
+              </div>
             </Reveal>
           </div>
         </div>

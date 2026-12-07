@@ -41,12 +41,10 @@ export function AboutSection() {
           <div className="lg:col-span-5 space-y-10 sm:space-y-12">
             <Reveal>
               <EditorialImage
-                src={IMAGES.gardenSeating}
-                alt="Guest reading in Bēku's leafy tropical courtyard garden"
+                src={IMAGES.courtyardMorning}
+                alt="Leafy courtyard garden at Bēku with woven cane chair, iced coffee, and open linen notebook"
                 imgClassName="aspect-[4/5] sm:aspect-[3/4]"
-                objectPosition="object-[50%_82%]"
-                figureLabel="Fig. 01"
-                caption="Afternoon light filtering through frangipani trees onto the courtyard tables."
+                caption="Morning light filtering through frangipani trees onto the courtyard tables."
                 parallax
               />
             </Reveal>
@@ -75,9 +73,8 @@ export function AboutSection() {
             <Reveal delay={0.08}>
               <EditorialImage
                 src={IMAGES.cafeVeranda}
-                alt="Sunlit teak veranda table with ceramic latte and open notebook at Bēku"
+                alt="Sunlit teak veranda table with ceramic latte and open notebook beside wooden louvred windows"
                 imgClassName="aspect-[4/3] sm:aspect-[16/11]"
-                figureLabel="Fig. 02"
                 caption="Teak veranda desks looking out onto monsoon palms and ferns."
                 parallax
               />

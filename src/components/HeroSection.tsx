@@ -2,8 +2,17 @@ import { useRef } from 'react';
 import { motion, useReducedMotion, useScroll, useTransform } from 'motion/react';
 import { ArrowDownRight } from 'lucide-react';
 import { BUSINESS_INFO, IMAGES } from '../data/bekuData';
+import { DriftIntensity } from './FallingCoffeeBeans';
 
-export function HeroSection() {
+interface HeroSectionProps {
+  driftIntensity: DriftIntensity;
+  onToggleDrift: () => void;
+}
+
+export function HeroSection({
+  driftIntensity,
+  onToggleDrift,
+}: HeroSectionProps) {
   const containerRef = useRef<HTMLElement | null>(null);
   const shouldReduceMotion = useReducedMotion();
 
@@ -13,7 +22,7 @@ export function HeroSection() {
   });
 
   const bgY = useTransform(scrollYProgress, [0, 1], ['0%', '16%']);
-  const bgScale = useTransform(scrollYProgress, [0, 1], [1.06, 1.14]);
+  const bgScale = useTransform(scrollYProgress, [0, 1], [1.05, 1.13]);
   const contentOpacity = useTransform(scrollYProgress, [0, 0.72], [1, 0.15]);
 
   return (
@@ -22,32 +31,32 @@ export function HeroSection() {
       ref={containerRef}
       className="relative min-h-[100svh] w-full overflow-hidden flex flex-col justify-between bg-[#182A21] text-[#F4F0E7]"
     >
-      {/* Full-Bleed Cinematic Photograph with Entry Settle & Scroll Parallax */}
+      {/* Full-Bleed Cinematic Bungalow Photograph */}
       <motion.div
         style={shouldReduceMotion ? undefined : { y: bgY, scale: bgScale }}
-        initial={shouldReduceMotion ? false : { scale: 1.14 }}
-        animate={{ scale: 1.06 }}
+        initial={shouldReduceMotion ? false : { scale: 1.13 }}
+        animate={{ scale: 1.05 }}
         transition={{ duration: 2.2, ease: [0.16, 1, 0.3, 1] }}
         className="absolute inset-0 -top-4 -bottom-16 will-change-transform"
       >
         <img
-          src={IMAGES.heroCourtyard}
-          alt="Sunlit stone veranda and lush tropical garden at Bēku Café in JP Nagar, Bengaluru"
+          src={IMAGES.heroBungalow}
+          alt="Heritage Bengaluru bungalow veranda shaded by sprawling rain trees and flowering bougainvillea at Bēku"
           loading="eager"
           decoding="sync"
           referrerPolicy="no-referrer"
-          className="w-full h-full object-cover object-[50%_82%]"
+          className="w-full h-full object-cover object-center"
         />
       </motion.div>
 
       {/* Atmospheric Multi-Stop Film Scrims */}
       <div
         aria-hidden="true"
-        className="absolute inset-0 bg-gradient-to-t from-[#182A21]/95 via-[#182A21]/45 to-[#182A21]/48"
+        className="absolute inset-0 bg-gradient-to-t from-[#182A21]/95 via-[#182A21]/42 to-[#182A21]/48"
       />
       <div
         aria-hidden="true"
-        className="absolute inset-0 bg-gradient-to-r from-[#182A21]/78 via-[#182A21]/20 to-transparent"
+        className="absolute inset-0 bg-gradient-to-r from-[#182A21]/78 via-[#182A21]/22 to-transparent"
       />
 
       {/* Top Editorial Folio Coordinates */}
@@ -64,14 +73,14 @@ export function HeroSection() {
         </motion.div>
       </div>
 
-      {/* Main Cinematic Title & Bottom Layered Vignette */}
+      {/* Main Cinematic Title & Bottom Anchor */}
       <motion.div
         style={shouldReduceMotion ? undefined : { opacity: contentOpacity }}
         className="relative z-10 w-full max-w-[90rem] mx-auto px-5 sm:px-6 md:px-10 lg:px-14 pb-10 sm:pb-12 md:pb-16 pt-10 sm:pt-14"
       >
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-end">
           {/* Monumental Typographic Statement */}
-          <div className="lg:col-span-8">
+          <div className="lg:col-span-9">
             <h1 className="font-serif text-[clamp(2.65rem,8vw,6.75rem)] font-normal leading-[0.95] tracking-[-0.02em] text-[#F4F0E7]">
               <span className="block overflow-hidden">
                 <motion.span
@@ -135,39 +144,52 @@ export function HeroSection() {
             </motion.div>
           </div>
 
-          {/* Layered Editorial Inset Vignette (Desktop) */}
+          {/* Right Editorial Info & Bean Drift Toggle (Desktop) */}
           <motion.div
-            initial={shouldReduceMotion ? false : { opacity: 0, y: 24 }}
+            initial={shouldReduceMotion ? false : { opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{
-              duration: 1.05,
+              duration: 1.0,
               delay: 0.56,
               ease: [0.16, 1, 0.3, 1],
             }}
-            className="hidden lg:flex lg:col-span-4 justify-end"
+            className="hidden lg:flex lg:col-span-3 flex-col items-end text-right space-y-5 pb-1"
           >
-            <div className="w-56 xl:w-64 p-2.5 bg-[#F4F0E7]/10 backdrop-blur-md border border-[#F4F0E7]/25">
-              <div className="aspect-[4/5] w-full overflow-hidden bg-[#233C30]">
-                <img
-                  src={IMAGES.cafeVeranda}
-                  alt="Morning latte and open notebook inside Bēku veranda"
-                  loading="eager"
-                  referrerPolicy="no-referrer"
-                  className="w-full h-full object-cover object-center"
-                />
-              </div>
-              <div className="pt-3 pb-1 px-1 flex items-center justify-between text-[11px] tracking-[0.14em] uppercase text-[#D9CBB7]">
-                <span>Open Daily</span>
-                <span className="tabular-nums">11:00 – 23:00</span>
-              </div>
+            <div className="space-y-1">
+              <p className="text-[11px] tracking-[0.18em] uppercase text-[#D9CBB7]">
+                Hours
+              </p>
+              <p className="font-serif text-xl text-[#F4F0E7] tabular-nums">
+                11:00 AM – 11:00 PM
+              </p>
+              <p className="text-xs text-[#D9CBB7]/80">Monday through Sunday</p>
             </div>
+
+            {!shouldReduceMotion && (
+              <button
+                type="button"
+                onClick={onToggleDrift}
+                className="px-4 py-2 border border-[#F4F0E7]/35 text-[11px] tracking-[0.16em] uppercase text-[#EAE3D5] hover:bg-[#F4F0E7] hover:text-[#233C30] transition-colors duration-200"
+              >
+                Coffee Drift ·{' '}
+                {driftIntensity === 'paused' ? 'Paused' : 'Falling'}
+              </button>
+            )}
           </motion.div>
         </div>
 
-        {/* Mobile Hours Strip */}
-        <div className="mt-5 pt-4 border-t border-[#F4F0E7]/15 flex lg:hidden items-center justify-between gap-4 text-[10px] sm:text-[11px] tracking-[0.16em] uppercase text-[#D9CBB7]">
+        {/* Mobile Hours & Drift Strip */}
+        <div className="mt-5 pt-4 border-t border-[#F4F0E7]/15 flex lg:hidden items-center justify-between gap-4 text-[10px] sm:text-[11px] tracking-[0.15em] uppercase text-[#D9CBB7]">
           <span>{BUSINESS_INFO.hoursSummary}</span>
-          <span className="hidden xs:inline">9th Cross Road</span>
+          {!shouldReduceMotion && (
+            <button
+              type="button"
+              onClick={onToggleDrift}
+              className="underline underline-offset-4 text-[#F4F0E7]"
+            >
+              {driftIntensity === 'paused' ? 'Resume Beans' : 'Pause Beans'}
+            </button>
+          )}
         </div>
       </motion.div>
     </section>
